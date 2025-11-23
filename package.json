@@ -1,6 +1,6 @@
 {
   "name": "payload-block-thumbnails",
-  "version": "1.0.0",
+  "version": "1.4.0",
   "description": "Automatically generate block thumbnails for Payload CMS admin",
   "type": "module",
   "bin": {

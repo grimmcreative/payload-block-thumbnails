@@ -54,12 +54,34 @@ npx payload-block-thumbnails init --force  # Overwrite existing files
 ```
 
 ### `scan`
-Scan your project for blocks and generate a mock data template.
+Scan your project for blocks and **auto-generate mock data + page.tsx** with component imports.
 
 ```bash
 npx payload-block-thumbnails scan
 npx payload-block-thumbnails scan --output ./custom/path/mockData.ts
+npx payload-block-thumbnails scan --no-auto  # Disable mock data auto-generation
+npx payload-block-thumbnails scan --no-page  # Skip page.tsx generation
 ```
+
+The scan command:
+1. Finds all blocks in `src/blocks/*/config.ts`
+2. Detects component exports from `Component.tsx`
+3. Auto-generates `mockData.ts` with appropriate mock data
+4. Auto-generates `page.tsx` with all component imports and mappings
+
+**Auto-generated mock data:**
+
+| Field Type | Generated Mock Data |
+|------------|---------------------|
+| `text` | Context-aware text (title, name, email, etc.) |
+| `textarea` | Lorem ipsum paragraph |
+| `richText` | Formatted Lexical content |
+| `number` | Context-aware number (year, price, etc.) |
+| `upload` | Placeholder image object |
+| `select/radio` | First option value |
+| `checkbox` | `true` |
+| `array` | 2 example items |
+| `group` | Nested object with fields |
 
 ### `add-urls`
 Add `imageURL` property to all block configs that don't have it.
@@ -102,6 +124,13 @@ const SCREENSHOT_HEIGHT = 800
 - Node.js >= 18
 - Payload CMS 2.x or 3.x
 - Next.js 13+ (App Router)
+- Playwright (for screenshot generation)
+
+```bash
+# Install Playwright package and Chromium browser
+npm install -D playwright
+npx playwright install chromium
+```
 
 ## License
 
